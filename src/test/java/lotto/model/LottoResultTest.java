@@ -35,4 +35,12 @@ public class LottoResultTest {
         double profitRate = result.calculateProfitRate(8000);
         assertThat(profitRate).isEqualTo(62.5);
     }
+
+    @Test
+    void calculateProfitRateWithNoWin() {
+        LottoResult result = new LottoResult();
+
+        double profitRate = result.calculateProfitRate(5000);
+        assertThat(profitRate).isEqualTo(0.0);
+    }
 }
