@@ -25,4 +25,11 @@ public class LottoValidatorTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
     }
+
+    @Test
+    void validateValidNumbers() {
+        List<Integer> validNumbers = List.of(1, 2, 3, 4, 5, 6);
+        LottoValidator.validateLottoNumbers(validNumbers);
+    }
+
 }
