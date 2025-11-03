@@ -39,4 +39,18 @@ public class InputView {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자여야 합니다.");
         }
     }
+
+    public int readBonusNumber() {
+        System.out.println(BONUS_NUMBER_MESSAGE);
+        String input = Console.readLine();
+        return parseBonusNumber(input);
+    }
+
+    private int parseBonusNumber(String input) {
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자여야 합니다.");
+        }
+    }
 }
