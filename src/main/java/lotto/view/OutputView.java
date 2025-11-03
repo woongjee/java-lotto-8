@@ -2,6 +2,8 @@ package lotto.view;
 
 import java.util.List;
 import lotto.Lotto;
+import lotto.model.LottoResult;
+import lotto.model.Rank;
 
 public class OutputView {
     private static final String LOTTO_COUNT_FORMAT = "%d개를 구매했습니다.";
@@ -14,5 +16,35 @@ public class OutputView {
             System.out.println(lotto.getNumbers());
         }
         System.out.println();
+    }
+
+    public void printResult(LottoResult result, int purchaseAmount) {
+        System.out.println(RESULT_HEADER);
+        printRankResults(result);
+        printProfitRate(result, purchaseAmount);
+    }
+
+    public void printResult(LottoResult result, int purchaseAmount) {
+        System.out.println(RESULT_HEADER);
+        printRankResults(result);
+        printProfitRate(result, purchaseAmount);
+    }
+
+    private void printRankResults(LottoResult result) {
+        printRankResult(result, Rank.FIFTH);
+        printRankResult(result, Rank.FOURTH);
+        printRankResult(result, Rank.THIRD);
+        printRankResult(result, Rank.SECOND);
+        printRankResult(result, Rank.FIRST);
+    }
+
+    private void printRankResult(LottoResult result, Rank rank) {
+        System.out.println(String.format("%s - %d개",
+                rank.getDescription(), result.getCount(rank)));
+    }
+
+    private void printProfitRate(LottoResult result, int purchaseAmount) {
+        double profitRate = result.calculateProfitRate(purchaseAmount);
+        System.out.println(String.format(PROFIT_RATE_FORMAT, profitRate));
     }
 }
