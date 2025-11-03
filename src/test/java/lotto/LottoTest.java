@@ -81,4 +81,12 @@ class LottoTest {
         assertThat(lotto.contains(1)).isTrue();
         assertThat(lotto.contains(6)).isTrue();
     }
+
+    @Test
+    void 특정_번호를_포함하지_않으면_false를_반환한다() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+
+        assertThat(lotto.contains(7)).isFalse();
+        assertThat(lotto.contains(45)).isFalse();
+    }
 }
