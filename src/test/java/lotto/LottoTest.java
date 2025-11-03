@@ -53,4 +53,14 @@ class LottoTest {
 
         assertThat(matchCount).isEqualTo(3);
     }
+
+    @Test
+    void 당첨_번호와_하나도_일치하지_않으면_0을_반환한다() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        List<Integer> winningNumbers = List.of(7, 8, 9, 10, 11, 12);
+
+        int matchCount = lotto.countMatch(winningNumbers);
+
+        assertThat(matchCount).isEqualTo(0);
+    }
 }
