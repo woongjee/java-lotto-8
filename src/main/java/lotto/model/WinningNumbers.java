@@ -1,6 +1,7 @@
 package lotto.model;
 
 import java.util.List;
+import lotto.Lotto;
 
 public class WinningNumbers {
     private final List<Integer> numbers;
@@ -19,5 +20,11 @@ public class WinningNumbers {
         if(bonusNumber < 1 || bonusNumber > 45){
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
+    }
+
+    public Rank match(Lotto lotto){
+        int matchCount = lotto.countMatch(numbers);
+        boolean bonusMatch = lotto.contains(bonusNumber);
+        return Rank.valueOf(matchCount, bonusMatch);
     }
 }
