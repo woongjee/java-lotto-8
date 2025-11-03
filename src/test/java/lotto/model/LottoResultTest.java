@@ -43,4 +43,15 @@ public class LottoResultTest {
         double profitRate = result.calculateProfitRate(5000);
         assertThat(profitRate).isEqualTo(0.0);
     }
+
+    @Test
+    void calculateProfitRateWithMultipleRanks() {
+        LottoResult result = new LottoResult();
+        result.addRank(Rank.FIFTH);  // 5,000원
+        result.addRank(Rank.FOURTH); // 50,000원
+        // 총 55,000원
+
+        double profitRate = result.calculateProfitRate(10000);
+        assertThat(profitRate).isEqualTo(550.0);
+    }
 }
