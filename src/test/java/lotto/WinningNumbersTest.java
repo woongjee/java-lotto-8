@@ -1,5 +1,6 @@
 package lotto;
 
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
 import java.util.List;
@@ -25,5 +26,12 @@ public class WinningNumbersTest {
         assertThatThrownBy(() -> new WinningNumbers(numbers, bonusNumber))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+    }
+
+    @Test
+    void matchFirst() {
+        WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6), 7);
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        assertThat(winningNumbers.match(lotto)).isEqualTo(Rank.FIRST);
     }
 }
