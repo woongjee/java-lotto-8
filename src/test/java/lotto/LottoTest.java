@@ -73,4 +73,12 @@ class LottoTest {
 
         assertThat(matchCount).isEqualTo(6);
     }
+
+    @Test
+    void 특정_번호를_포함하는지_확인한다() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+
+        assertThat(lotto.contains(1)).isTrue();
+        assertThat(lotto.contains(6)).isTrue();
+    }
 }
