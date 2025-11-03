@@ -41,4 +41,8 @@ public class OutputView {
         double profitRate = result.calculateProfitRate(purchaseAmount);
         System.out.println(String.format(PROFIT_RATE_FORMAT, profitRate));
     }
+
+    public void printErrorMessage(String message) {
+        System.err.println(message);
+    }
 }
