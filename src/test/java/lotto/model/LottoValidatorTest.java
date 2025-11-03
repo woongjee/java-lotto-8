@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 public class LottoValidatorTest {
 
@@ -13,5 +15,14 @@ public class LottoValidatorTest {
         assertThatThrownBy(() -> LottoValidator.validateLottoNumbers(duplicatedNumbers))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 로또 번호는 중복될 수 없습니다.");
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {0, 46, 50, -1, 100})
+    void validateOutOfRangeNumbers(int invalidNumber) {
+        List<Integer> numbers = List.of(1, 2, 3, 4, 5, invalidNumber);
+        assertThatThrownBy(() -> LottoValidator.validateLottoNumbers(numbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
     }
 }
