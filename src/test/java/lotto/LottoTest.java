@@ -63,4 +63,14 @@ class LottoTest {
 
         assertThat(matchCount).isEqualTo(0);
     }
+
+    @Test
+    void 당첨_번호와_모두_일치하면_6을_반환한다() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+
+        int matchCount = lotto.countMatch(winningNumbers);
+
+        assertThat(matchCount).isEqualTo(6);
+    }
 }
