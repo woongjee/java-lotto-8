@@ -24,12 +24,6 @@ public class OutputView {
         printProfitRate(result, purchaseAmount);
     }
 
-    public void printResult(LottoResult result, int purchaseAmount) {
-        System.out.println(RESULT_HEADER);
-        printRankResults(result);
-        printProfitRate(result, purchaseAmount);
-    }
-
     private void printRankResults(LottoResult result) {
         printRankResult(result, Rank.FIFTH);
         printRankResult(result, Rank.FOURTH);
