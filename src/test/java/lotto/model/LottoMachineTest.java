@@ -32,4 +32,10 @@ public class LottoMachineTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 구입 금액은 1,000원 이상이어야 합니다.");
     }
+
+    @Test
+    void issuedLottoHasSixNumbers() {
+        List<Lotto> lottos = lottoMachine.issue(1000);
+        assertThat(lottos.get(0).getNumbers()).hasSize(6);
+    }
 }
