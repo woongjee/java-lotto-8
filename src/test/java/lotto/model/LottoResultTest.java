@@ -18,4 +18,12 @@ public class LottoResultTest {
         assertThat(result.getCount(Rank.FOURTH)).isEqualTo(1);
         assertThat(result.getCount(Rank.THIRD)).isEqualTo(0);
     }
+
+    @Test
+    void addRankNone() {
+        LottoResult result = new LottoResult();
+        result.addRank(Rank.NONE);
+
+        assertThat(result.getCount(Rank.NONE)).isEqualTo(0);
+    }
 }
