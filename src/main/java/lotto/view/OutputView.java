@@ -43,6 +43,6 @@ public class OutputView {
     }
 
     public void printErrorMessage(String message) {
-        System.err.println(message);
+        System.out.println(message);
     }
 }
