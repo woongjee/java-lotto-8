@@ -37,4 +37,14 @@ public enum Rank {
     public int getPrize(){
         return prize;
     }
+
+    public String getDescription() {
+        if (this == NONE) {
+            return "";
+        }
+        if (this == SECOND) {
+            return String.format("%d개 일치, 보너스 볼 일치 (%,d원)", matchCount, prize);
+        }
+        return String.format("%d개 일치 (%,d원)", matchCount, prize);
+    }
 }
