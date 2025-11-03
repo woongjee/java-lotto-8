@@ -29,4 +29,19 @@ public class LottoResult {
     public int getCount(Rank rank) {
         return results.getOrDefault(rank, 0);
     }
+
+    public double calculateProfitRate(int purchaseAmount){
+        long totalPrize = calculateTotalPrize();
+        return (double) totalPrize / purchaseAmount * 100;
+    }
+
+    private long calculateTotalPrize() {
+        return results.entrySet().stream()
+                .mapToLong(entry -> (long) entry.getKey().getPrize() * entry.getValue())
+                .sum();
+    }
+
+    public Map<Rank, Integer> getResults() {
+        return results;
+    }
 }
