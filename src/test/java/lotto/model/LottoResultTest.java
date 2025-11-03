@@ -26,4 +26,13 @@ public class LottoResultTest {
 
         assertThat(result.getCount(Rank.NONE)).isEqualTo(0);
     }
+
+    @Test
+    void calculateProfitRate() {
+        LottoResult result = new LottoResult();
+        result.addRank(Rank.FIFTH); // 5,000원
+
+        double profitRate = result.calculateProfitRate(8000);
+        assertThat(profitRate).isEqualTo(62.5);
+    }
 }
