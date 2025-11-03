@@ -25,4 +25,8 @@ public class LottoValidator {
             }
         }
     }
+
+    public static List<Integer> sortNumbers(List<Integer> numbers) {
+        return numbers.stream().sorted().toList();
+    }
 }
