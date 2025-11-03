@@ -25,4 +25,11 @@ public class LottoMachineTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
     }
+
+    @Test
+    void issueByTooSmallAmount() {
+        assertThatThrownBy(() -> lottoMachine.issue(-1000))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 구입 금액은 1,000원 이상이어야 합니다.");
+    }
 }
