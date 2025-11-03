@@ -4,6 +4,8 @@ import java.util.List;
 
 public class Lotto {
     private final List<Integer> numbers;
+    private final static int MIN_VALUE = 1;
+    private final static int MAX_VALUE = 45;
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
@@ -26,7 +28,7 @@ public class Lotto {
 
     private void validateRange(List<Integer> numbers) {
         for (int number : numbers) {
-            if (number < 1 || number > 45) {
+            if (number < MIN_VALUE || number > MAX_VALUE) {
                 throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
             }
         }
